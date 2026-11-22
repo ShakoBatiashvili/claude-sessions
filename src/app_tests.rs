@@ -457,3 +457,12 @@ fn search_puts_title_matches_first_and_selects_the_top_result() {
     assert_eq!(app.cards[app.visible[0]].id, "b");
     assert_eq!(sel_id(&app), "b");
 }
+
+#[test]
+fn cards_are_at_least_68_columns_wide() {
+    let mut app = setup();
+    render_to_string(&mut app, 300, 40);
+    // grid = 300 - 28 sidebar - 1 scrollbar = 271 columns → 3 cards, not 7
+    assert_eq!(app.cols, 3);
+    assert!(app.hits.cards.iter().all(|(r, _)| r.width >= 68));
+}

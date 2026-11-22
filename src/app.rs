@@ -15,7 +15,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-pub const CARD_W: u16 = 34;
+pub const CARD_W: u16 = 68;
 
 /// Latest activity in a project, and its worktrees (root -> name).
 type ProjectGroup = (Option<DateTime<Utc>>, BTreeMap<String, String>);
